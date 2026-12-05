@@ -7,7 +7,7 @@ It is a Claude Code plugin (`ikaris`) and its own marketplace (`ikaris-stack`). 
 ## Install
 
 ```text
-/plugin marketplace add <owner>/ikaris-stack
+/plugin marketplace add juniorworku/ikaris-stack
 /plugin install ikaris@ikaris-stack
 ```
 

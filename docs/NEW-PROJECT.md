@@ -7,7 +7,7 @@ About ten minutes per project.
 In Claude Code:
 
 ```text
-/plugin marketplace add <owner>/ikaris-stack
+/plugin marketplace add juniorworku/ikaris-stack
 /plugin install ikaris@ikaris-stack
 ```
 
@@ -22,7 +22,7 @@ Commit this to the project's `.claude/settings.json`, so teammates are offered t
 ```json
 {
   "extraKnownMarketplaces": {
-    "ikaris-stack": { "source": { "source": "github", "repo": "<owner>/ikaris-stack" } }
+    "ikaris-stack": { "source": { "source": "github", "repo": "juniorworku/ikaris-stack" } }
   },
   "enabledPlugins": { "ikaris@ikaris-stack": true }
 }

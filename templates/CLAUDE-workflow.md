@@ -1,6 +1,6 @@
 ## Workflow (ikaris stack)
 
-Start rigorous work with `/ikaris:mode`. Guide: https://github.com/<owner>/ikaris-stack/blob/main/docs/USAGE.md
+Start rigorous work with `/ikaris:mode`. Guide: https://github.com/juniorworku/ikaris-stack/blob/main/docs/USAGE.md
 
 - **Checks:** `<one command that runs tests, lint, format and types>`
 - **Verify skills:** `<project skill that runs and drives the app>` for `<surface>`; `<another>` for `<surface>`.
