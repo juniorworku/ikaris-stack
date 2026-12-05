@@ -1,0 +1,8 @@
+{
+  "name": "ikaris",
+  "version": "0.1.0",
+  "description": "Ikaris mode: rigorous, economical Claude Code workflows. Playbooks for bugs, features, refactors, perf, PRs and long runs, plus engineering principles and review skills. Adapted from pstack.",
+  "author": { "name": "juniorworku" },
+  "license": "MIT",
+  "keywords": ["workflow", "playbooks", "principles", "review", "subagents", "python", "kotlin"]
+}

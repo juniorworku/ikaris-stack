@@ -1,0 +1,38 @@
+# Upstream
+
+Adapted from pstack 0.15.51, `cursor/plugins@a19705b` (2026-12-04), MIT. The first commit in this repo is the unmodified import, so `git diff <first commit> -- <path>` shows every change to a file.
+
+## Renamed
+
+| pstack | ikaris |
+| --- | --- |
+| `poteto-mode` | `mode` (`/ikaris:mode`, "Ikaris mode") |
+| `poteto-help` | `help` |
+| `setup-pstack` | `setup-models` |
+| `poteto-agent` | `worker` (`ikaris:worker`) |
+| `skills/principle-*/SKILL.md` | `principles/principle-*.md` |
+| `references/bugbot-triage.md` | `references/review-bot-triage.md` |
+| `~/.cursor/rules/pstack-models.mdc` | `~/.claude/rules/ikaris-models.md` |
+
+## Changed
+
+- Claude Code native: `Agent`, `Explore`, `isolation: "worktree"`, `AskUserQuestion`, `SendMessage`, `~/.claude/projects` transcripts, the built-in `simplify`, `run`, `loop` and `steward` skills. No Cursor adapter is needed.
+- Guardrails: paid calls, deploys, pushes, merges, outward messages and data deletion always ask first, and the project's `CLAUDE.md` wins. Upstream let external actions proceed.
+- Models: one file (`skills/mode/models.md`). Defaults moved from Opus xhigh everywhere to Sonnet for code, Opus high for judgment, and Haiku for search. Panels shrank from 3 models to 2, with no Gemini seat. Fan-out is capped.
+- Principles moved out of `skills/`, which cuts the always-on context from about 4.9k to about 3.1k tokens and keeps 24 entries out of the `/` menu.
+- PR playbooks use `gh` only. Opening a PR asks before pushing, babysit drafts replies and never merges, and shipping merges only an approved list.
+- Added `python-best-practices` and `kotlin-best-practices`, `scripts/validate.py`, `docs/USAGE.md`, `docs/NEW-PROJECT.md`, and the `CLAUDE.md` template.
+
+## Removed
+
+`statechart`, `create-formal-verification-skill`, `maintain-formal-verification-skill` (TLA+ and Lean tooling, 650 KB); `make-bot-ui` (Grok Bot webhooks); `ketchup-video`; the `benny` automation (Cursor Automations only); `watch-pr` and the worktree audit scripts (Bun); the `autopilot-full`, `autopilot-stack` and `worktree-cleanup` playbooks; the Cursor guide in `docs/guide`.
+
+## Pulling upstream changes
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/cursor/plugins.git /tmp/plugins
+git -C /tmp/plugins sparse-checkout set pstack
+git -C /tmp/plugins log -1 --format=%H
+```
+
+Diff a skill against its upstream file using the rename table, port what helps, run `python3 scripts/validate.py`, and record the new upstream commit at the top of this file.

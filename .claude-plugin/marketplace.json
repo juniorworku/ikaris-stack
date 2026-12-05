@@ -1,0 +1,13 @@
+{
+  "name": "ikaris-stack",
+  "owner": { "name": "juniorworku" },
+  "metadata": { "description": "The ikaris workflow stack for Claude Code." },
+  "plugins": [
+    {
+      "name": "ikaris",
+      "source": "./",
+      "description": "Ikaris mode: rigorous, economical Claude Code workflows adapted from pstack.",
+      "version": "0.1.0"
+    }
+  ]
+}
