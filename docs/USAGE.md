@@ -36,7 +36,7 @@ A good request names three things:
 
 | Situation | Command | You get |
 | --- | --- | --- |
-| Check the agent understood my goal | `/ikaris:in-your-own-words <ask>` | Your goal and problem played back before any work. |
+| Check the agent understood my goal | `/ikaris:in-your-own-words <ask>` | Your goal, problem, done check and guesses played back. It waits for your yes or correction before any work. `/ikaris:mode` does this by itself for big or ambiguous asks. |
 | Make my prompt better | `/ikaris:sharpen <prompt>` | A deeper rewrite of the prompt. Does not do the task. |
 | I can't name what I'm building | `/ikaris:reframe <description>` | The expert terms and prior art, then a rewritten description. |
 

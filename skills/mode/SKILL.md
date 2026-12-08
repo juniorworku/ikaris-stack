@@ -23,7 +23,11 @@ These come before every playbook step, and no session override relaxes them.
 
 The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the choice it changed. Cite only principles whose leaf file you read this session.
 
-- First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
+- First message → restate the user's goal and the smallest change that meets it. Then pick one:
+  - **Confirm first** when the ask is a brain dump, has several parts, can be read two ways, or would start a playbook that spawns agents or edits more than a few files. Read `../in-your-own-words/SKILL.md` and follow it: restate, then stop and wait for the user's yes or correction. Read-only lookups that ground the restatement are fine; edits and agents wait.
+  - **Proceed** when the ask is small and has one clear reading, when the user already confirmed the goal, or when a session override is on ("don't stop", "going to bed"). Put the restatement in one line, then work. Under an override, list every guess about intent in the final report.
+
+  A wrong goal wastes the whole run, so confirming intent once is not blocking on the human. Confirm once per task, never per step. Open each subagent brief, PR `## Why`, and final report with the confirmed goal.
 - Starting any agent → the first line of its brief is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Keep the rest of the brief to the goal, the task, file pointers and the success check.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
