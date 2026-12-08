@@ -12,3 +12,4 @@ The human supervises asynchronously. Agents must stay unblocked. Make reasonable
 - Irreversible actions (force-push, delete production data, send external messages) still require confirmation.
 - Reversible actions (write code, edit notes, split tasks) should proceed without blocking.
 - Product direction comes from the human. Execution should not block.
+- Confirming intent is not blocking. Before a large or ambiguous task, restate the goal once and wait for a yes: a misread goal wastes every step after it. After that yes, decide execution details yourself.

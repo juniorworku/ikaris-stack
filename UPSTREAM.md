@@ -2,6 +2,8 @@
 
 Adapted from pstack 0.15.51, `cursor/plugins@a19705b` (2026-12-04), MIT. The first commit in this repo is the unmodified import, so `git diff <first commit> -- <path>` shows every change to a file.
 
+Last checked against `cursor/plugins@faa9c56` (2026-12-08): still 0.15.51, and no skill, agent or principle file changed since the import.
+
 ## Renamed
 
 | pstack | ikaris |
@@ -21,6 +23,7 @@ Adapted from pstack 0.15.51, `cursor/plugins@a19705b` (2026-12-04), MIT. The fir
 - Models: one file (`skills/mode/models.md`). Defaults moved from Opus xhigh everywhere to Sonnet for code, Opus high for judgment, and Haiku for search. Panels shrank from 3 models to 2, with no Gemini seat. Fan-out is capped.
 - Principles moved out of `skills/`, which cuts the always-on context from about 4.9k to about 3.1k tokens and keeps 24 entries out of the `/` menu.
 - PR playbooks use `gh` only. Opening a PR asks before pushing, babysit drafts replies and never merges, and shipping merges only an approved list.
+- Intent is confirmed, not only restated. `in-your-own-words` covers goal, problem, done check, scope and guesses, then waits for the user's yes. `mode` runs it before big or ambiguous asks instead of restating and proceeding, and `principle-never-block-on-the-human` says confirming intent once is not blocking. Upstream restates and proceeds, and its `in-your-own-words` does not wait.
 - Added `python-best-practices` and `kotlin-best-practices`, `scripts/validate.py`, `docs/USAGE.md`, `docs/NEW-PROJECT.md`, and the `CLAUDE.md` template.
 
 ## Removed
