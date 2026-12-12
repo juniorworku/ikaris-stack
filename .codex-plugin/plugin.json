@@ -1,0 +1,20 @@
+{
+  "name": "ikaris",
+  "version": "0.2.0",
+  "description": "Ikaris mode: rigorous, economical agent workflows for Codex and Claude Code. Playbooks for bugs, features, refactors, perf, PRs and long runs, plus engineering principles and review skills. Skills are shared with the Claude Code build; Claude tool names resolve through skills/mode/references/codex-tools.md. Adapted from Lauren Tan's skill stack.",
+  "author": { "name": "juniorworku" },
+  "homepage": "https://github.com/juniorworku/ikaris-stack",
+  "repository": "https://github.com/juniorworku/ikaris-stack",
+  "license": "MIT",
+  "keywords": ["workflow", "playbooks", "principles", "review", "subagents", "python", "kotlin", "codex"],
+  "skills": "./skills/",
+  "hooks": "./hooks/codex-hooks.json",
+  "interface": {
+    "displayName": "ikaris",
+    "shortDescription": "Confirm the goal, pick the right playbook, keep code small and verified",
+    "developerName": "juniorworku",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": ["Work on this in Ikaris mode."]
+  }
+}

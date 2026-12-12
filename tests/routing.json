@@ -1,0 +1,18 @@
+[
+  {"ask": "The search filter resets when I change pages. Fix it.", "expect": "Bug fix"},
+  {"ask": "Why does the login screen call the profile API twice? Don't change anything.", "expect": "Investigation"},
+  {"ask": "Add CSV export to the reports page.", "expect": "Feature"},
+  {"ask": "Split the 900-line billing module into smaller files without changing what it does.", "expect": "Refactoring"},
+  {"ask": "The dashboard takes 8 seconds to load. Make it fast.", "expect": "Perf issue"},
+  {"ask": "Get the eval pass rate from 71% to 85%, trying changes one at a time.", "expect": "Hillclimb"},
+  {"ask": "The worker process climbs to 4 GB of memory after an hour and nobody knows why.", "expect": "Runtime forensics"},
+  {"ask": "Here's a cpuprofile from production. What's eating the CPU?", "expect": "Trace forensics"},
+  {"ask": "Not sure whether a queue or a cron job fits better here. Try both quickly.", "expect": "Prototype"},
+  {"ask": "Plan the migration from REST to GraphQL across the five services. Don't build it yet.", "expect": "Multi-phase plan"},
+  {"ask": "Move the settings page from the old component library to the new one; it must look identical.", "expect": "Visual parity"},
+  {"ask": "Write a new skill that drafts release notes.", "expect": "Authoring a skill"},
+  {"ask": "Keep an eye on PR 42 through CI and review.", "expect": "Babysit"},
+  {"ask": "Continue where we left off yesterday on the import job.", "expect": "Session pickup"},
+  {"ask": "Rename the variable `cnt` to `count` in utils.py.", "expect": "direct"},
+  {"ask": "What does the --dry-run flag do in this CLI?", "expect": "direct"}
+]

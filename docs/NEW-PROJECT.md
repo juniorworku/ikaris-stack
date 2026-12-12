@@ -11,9 +11,18 @@ In Claude Code:
 /plugin install ikaris@ikaris-stack
 ```
 
-Before the repo is on GitHub, use the local folder instead: `/plugin marketplace add ~/Documents/Code-bases/ikaris-stack`.
+To work from a local checkout instead: `/plugin marketplace add ~/Documents/Code-bases/ikaris-stack`.
 
 Third-party marketplaces don't auto-update. To update: `claude plugin update ikaris@ikaris-stack`, or turn on auto-update in `/plugin` → Marketplaces.
+
+In Codex:
+
+```shell
+codex plugin marketplace add juniorworku/ikaris-stack
+codex plugin add ikaris@ikaris-stack
+```
+
+Trust the routing hook once with `/hooks`. To update: `codex plugin marketplace upgrade`.
 
 ## 2. Turn it on for everyone in the project (optional)
 
@@ -30,7 +39,7 @@ Commit this to the project's `.claude/settings.json`, so teammates are offered t
 
 ## 3. Tell the agents how this project works
 
-Copy [`templates/CLAUDE-workflow.md`](../templates/CLAUDE-workflow.md) into the project's `CLAUDE.md` and fill in each `<...>`. Ikaris mode and its workers read `CLAUDE.md` first, and its rules win over the stack's defaults. The block needs:
+Copy [`templates/CLAUDE-workflow.md`](../templates/CLAUDE-workflow.md) into the project's `CLAUDE.md` and fill in each `<...>`. For Codex, copy [`templates/AGENTS-workflow.md`](../templates/AGENTS-workflow.md) into `AGENTS.md`; it also carries the routing rule, for installs without the hook. Ikaris mode and its workers read `CLAUDE.md` first, and its rules win over the stack's defaults. The block needs:
 
 - the one command that runs every check
 - the skills that run and drive the app (the "verify skills")

@@ -24,6 +24,7 @@ Last checked against `cursor/plugins@faa9c56` (2026-12-08): still 0.15.51, and n
 - Principles moved out of `skills/`, which cuts the always-on context from about 4.9k to about 3.1k tokens and keeps 24 entries out of the `/` menu.
 - PR playbooks use `gh` only. Opening a PR asks before pushing, babysit drafts replies and never merges, and shipping merges only an approved list.
 - Intent is confirmed, not only restated. `in-your-own-words` covers goal, problem, done check, scope and guesses, then waits for the user's yes. `mode` runs it before big or ambiguous asks instead of restating and proceeding, and `principle-never-block-on-the-human` says confirming intent once is not blocking. Upstream restates and proceeds, and its `in-your-own-words` does not wait.
+- One skills tree builds for Claude Code and Codex. Claude tool names resolve on Codex through `skills/mode/references/codex-tools.md`, `agents/openai.yaml` keeps each skill user-only there, and a `SessionStart` hook routes non-trivial tasks to Ikaris mode in both. Playbook choice runs from a signal table, checked by `tests/routing.json`.
 - Added `python-best-practices` and `kotlin-best-practices`, `scripts/validate.py`, `docs/USAGE.md`, `docs/NEW-PROJECT.md`, and the `CLAUDE.md` template.
 
 ## Removed
@@ -32,10 +33,11 @@ Last checked against `cursor/plugins@faa9c56` (2026-12-08): still 0.15.51, and n
 
 ## Pulling upstream changes
 
+`tools/forks.json` is the source of truth: the upstream pin, the rename map, and every named fork with its kind, reason and files. `scripts/validate.py` fails when a file differs from the import and no fork declares it.
+
 ```bash
-git clone --depth 1 --filter=blob:none --sparse https://github.com/cursor/plugins.git /tmp/plugins
-git -C /tmp/plugins sparse-checkout set pstack
-git -C /tmp/plugins log -1 --format=%H
+python3 scripts/sync_upstream.py          # what changed upstream since the pin, sorted into copy, merge and skipped
+python3 scripts/sync_upstream.py --apply  # copy the fork-free changes; repin when nothing needs a hand merge
 ```
 
-Diff a skill against its upstream file using the rename table, port what helps, run `python3 scripts/validate.py`, and record the new upstream commit at the top of this file.
+Merge each listed file by hand, keeping the forks it names. Then run `python3 scripts/validate.py`, which also flags upstream-only names a copy brought in.
