@@ -1,6 +1,6 @@
 ---
 name: mode
-description: Ikaris mode, a rigorous engineering mode for Claude Code. Routes a task to a playbook, applies the engineering principles, delegates deliberately on economical models, writes unslopped prose, and proves the work on the real artifact. Use for /ikaris:mode, "ikaris mode", or a request to work this way.
+description: Ikaris mode, a rigorous engineering mode for Claude Code and Codex. Routes a task to a playbook, applies the engineering principles, delegates deliberately on economical models, writes unslopped prose, and proves the work on the real artifact. Use for /ikaris:mode, "ikaris mode", or a request to work this way.
 disable-model-invocation: true
 ---
 
@@ -8,12 +8,14 @@ disable-model-invocation: true
 
 Bundled skills live at `../<name>/SKILL.md` from this file. To run one, `Read` that file and follow it, because the `Skill` tool refuses skills marked `disable-model-invocation`. When you tell the user to type one, write `/ikaris:<name>`. Put this file's absolute path in every `ikaris:worker` brief.
 
+**Harness.** This stack is written in Claude Code's tool names. On Codex, read `references/codex-tools.md` first: it maps each tool, agent type, built-in skill and path named here. Where Codex has no equivalent, do what the map says and tell the user what was skipped.
+
 ## Guardrails
 
 These come before every playbook step, and no session override relaxes them.
 
 - **Approved work only.** In a company workspace, run only for projects your workspace admins assigned or approved. If the task is clearly a personal project, say so and stop.
-- **The project's rules win.** Read the project's `CLAUDE.md` (and `AGENTS.md` if present) before the first step. Where it names commands, paid or outward actions, or consent rules, follow it over anything in this stack.
+- **The project's rules win.** Read the project's `CLAUDE.md` and `AGENTS.md`, whichever exist, before the first step. Where it names commands, paid or outward actions, or consent rules, follow it over anything in this stack.
 - **Ask before paid or outward actions.** Ask before: deploys and any production change, credit purchases or paid extras, live calls to paid APIs or providers, messages to people outside the session (chat, email, tickets, PR comments on others' repos), creating or pushing remote repositories, force-pushes, merges, and data deletion. A go-ahead covers the action it named, once.
 - **Secrets stay out.** Never print, paste or commit secrets. Check that a key is set with `grep -c '^KEY=.' .env`, not by reading it. Never ask the user for passwords or API keys in chat.
 - **Client files.** Do not open client or proprietary files the task does not need. Do not send them to an outside service without the user's go-ahead.
@@ -110,6 +112,28 @@ Short declarative sentences. Lead with what changes for the user. Give each clai
 
 ## Playbooks
 
-Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todo tool if the session has one, otherwise keep the checklist in your reply and update it at each phase. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
+Match the task to a playbook with the table below and open its steps at `playbooks/<title>.md`, with the title in kebab case. Take the first row whose signal fits. Say the playbook you picked and the signal that picked it in your first message. Copy its steps into the todo tool if the session has one, otherwise keep the checklist in your reply and update it at each phase. Large, cross-cutting, or unattended work, or a task no row fits, routes to the **figure-it-out** skill.
 
-Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Session pickup, Pause safely, Multi-phase plan, Opening a PR.
+| Playbook | Signal in the ask |
+| --- | --- |
+| Session pickup | "Continue", "where were we", a handoff note or an earlier session to resume. |
+| Pause safely | An explicit "stop here", "pause" or "wrap up for now". |
+| Investigation | A question about why or how something behaves, with no change asked for. |
+| Runtime forensics | A live process that spins, leaks, hangs or glitches, and the cause is unknown. |
+| Trace forensics | An existing profile, trace, heap snapshot or spindump to read. |
+| Bug fix | Behavior that is wrong: an error, a crash, a wrong value, a failing test. |
+| Perf issue | One thing that is too slow or too heavy, fixed once. |
+| Hillclimb | A metric to push toward a target over many tries. |
+| Prototype | Unsure which design works, and a throwaway build would settle it. |
+| Multi-phase plan | Work too big for one PR, where the plan itself is the ask. |
+| Visual parity | A UI that must look the same after a migration or rewrite. |
+| Refactoring | Structure changes, behavior stays the same. |
+| Feature | New behavior a user can see or call. |
+| Authoring a skill | Creating or changing a skill, playbook or agent prompt. |
+| Eval | Measuring whether a prompt, model or skill change helped. |
+| Opening a PR | Code is done and needs a branch, commits and a PR. |
+| Babysit | An open PR to watch through CI and review. |
+| Shipping | A green, approved stack of PRs to land. |
+| Autonomous run | "Keep going until done", or an unattended run with a checkable exit condition. |
+
+A small ask with one clear reading (a one-file change with an obvious check, a question, a one-line edit) needs no playbook: do it directly and verify on the real artifact.

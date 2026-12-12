@@ -1,0 +1,183 @@
+{
+  "upstream": {
+    "repo": "https://github.com/cursor/plugins.git",
+    "path": "pstack",
+    "version": "0.15.51",
+    "commit": "faa9c56",
+    "import": "473cebe"
+  },
+  "renames": {
+    "skills/poteto-mode/": "skills/mode/",
+    "skills/poteto-help/": "skills/help/",
+    "skills/setup-pstack/": "skills/setup-models/",
+    "agents/poteto-agent.md": "agents/worker.md",
+    "skills/mode/references/bugbot-triage.md": "skills/mode/references/review-bot-triage.md",
+    "skills/principle-*/SKILL.md": "principles/principle-*.md"
+  },
+  "forks": {
+    "claude-code-port": {
+      "kind": "port",
+      "why": "Cursor tools and names become Claude Code's: Agent, Explore, isolation worktree, AskUserQuestion, SendMessage, the built-in simplify, run, loop and steward skills, ~/.claude paths, and the ikaris names (poteto-mode to mode, poteto-agent to worker).",
+      "files": [
+        "agents/worker.md",
+        "skills/arena/SKILL.md",
+        "skills/automate-me/SKILL.md",
+        "skills/create-verification-skill/SKILL.md",
+        "skills/figure-it-out/SKILL.md",
+        "skills/help/SKILL.md",
+        "skills/help/references/prompting.md",
+        "skills/help/references/recipes.md",
+        "skills/how/SKILL.md",
+        "skills/interrogate/SKILL.md",
+        "skills/maintain-verification-skill/SKILL.md",
+        "skills/mode/SKILL.md",
+        "skills/mode/playbooks/authoring-a-skill.md",
+        "skills/mode/playbooks/autonomous-run.md",
+        "skills/mode/playbooks/babysit.md",
+        "skills/mode/playbooks/bug-fix.md",
+        "skills/mode/playbooks/eval.md",
+        "skills/mode/playbooks/feature.md",
+        "skills/mode/playbooks/hillclimb.md",
+        "skills/mode/playbooks/multi-phase-plan.md",
+        "skills/mode/playbooks/opening-a-pr.md",
+        "skills/mode/playbooks/perf-issue.md",
+        "skills/mode/playbooks/prototype.md",
+        "skills/mode/playbooks/refactoring.md",
+        "skills/mode/playbooks/runtime-forensics.md",
+        "skills/mode/playbooks/session-pickup.md",
+        "skills/mode/playbooks/shipping.md",
+        "skills/mode/playbooks/trace-forensics.md",
+        "skills/mode/playbooks/visual-parity.md",
+        "skills/mode/references/review-bot-triage.md",
+        "skills/mode/worker.md",
+        "skills/no-comments/SKILL.md",
+        "skills/no-prose/SKILL.md",
+        "skills/recall/SKILL.md",
+        "skills/reflect/SKILL.md",
+        "skills/setup-models/SKILL.md",
+        "skills/show-me-your-work/SKILL.md",
+        "skills/swarm/SKILL.md",
+        "skills/typescript-best-practices/SKILL.md",
+        "skills/typescript-best-practices/references/patterns.md"
+      ]
+    },
+    "principles-out-of-skills": {
+      "kind": "port",
+      "why": "Principles move from skills/principle-*/SKILL.md to principles/*.md, so they stay out of the slash menu and the always-on context.",
+      "files": [
+        "principles/principle-attack-the-premise.md",
+        "principles/principle-boundary-discipline.md",
+        "principles/principle-build-the-lever.md",
+        "principles/principle-encode-lessons-in-structure.md",
+        "principles/principle-exhaust-the-design-space.md",
+        "principles/principle-experience-first.md",
+        "principles/principle-explain-the-number.md",
+        "principles/principle-fix-root-causes.md",
+        "principles/principle-foundational-thinking.md",
+        "principles/principle-guard-the-context-window.md",
+        "principles/principle-laziness-protocol.md",
+        "principles/principle-make-operations-idempotent.md",
+        "principles/principle-migrate-callers-then-delete-legacy-apis.md",
+        "principles/principle-minimize-reader-load.md",
+        "principles/principle-model-the-domain.md",
+        "principles/principle-never-block-on-the-human.md",
+        "principles/principle-outcome-oriented-execution.md",
+        "principles/principle-prove-it-works.md",
+        "principles/principle-redesign-from-first-principles.md",
+        "principles/principle-separate-before-serializing-shared-state.md",
+        "principles/principle-sequence-verifiable-units.md",
+        "principles/principle-subtract-before-you-add.md",
+        "principles/principle-test-behavior-not-implementation.md",
+        "principles/principle-type-system-discipline.md"
+      ]
+    },
+    "ask-first-guardrails": {
+      "kind": "policy",
+      "why": "Paid calls, deploys, pushes, merges, outward messages and data deletion always ask first, and the project's CLAUDE.md or AGENTS.md wins. Upstream lets external actions proceed.",
+      "files": [
+        "agents/worker.md",
+        "skills/mode/SKILL.md",
+        "skills/mode/worker.md",
+        "skills/mode/playbooks/babysit.md",
+        "skills/mode/playbooks/opening-a-pr.md",
+        "skills/mode/playbooks/shipping.md"
+      ]
+    },
+    "economical-models": {
+      "kind": "policy",
+      "why": "One model file (skills/mode/models.md), Sonnet for code, Opus for judgment, Haiku for search, two-seat panels with no Gemini seat, and capped fan-out. Upstream runs Opus xhigh with three-model panels.",
+      "files": [
+        "skills/mode/models.md",
+        "skills/mode/SKILL.md",
+        "skills/setup-models/SKILL.md",
+        "skills/arena/SKILL.md",
+        "skills/interrogate/SKILL.md",
+        "skills/swarm/SKILL.md",
+        "skills/how/SKILL.md",
+        "skills/recall/SKILL.md",
+        "skills/help/SKILL.md",
+        "skills/mode/playbooks/bug-fix.md",
+        "skills/mode/playbooks/feature.md",
+        "skills/mode/playbooks/hillclimb.md",
+        "skills/mode/playbooks/perf-issue.md",
+        "skills/mode/playbooks/refactoring.md"
+      ]
+    },
+    "confirm-intent": {
+      "kind": "policy",
+      "why": "in-your-own-words waits for the user's yes, and mode runs it before big or ambiguous asks. Upstream restates and proceeds.",
+      "files": [
+        "skills/in-your-own-words/SKILL.md",
+        "skills/mode/SKILL.md",
+        "principles/principle-never-block-on-the-human.md"
+      ]
+    },
+    "routing-table": {
+      "kind": "policy",
+      "why": "mode picks a playbook from a signal table and names the signal, instead of matching a list of titles.",
+      "files": [
+        "skills/mode/SKILL.md"
+      ]
+    },
+    "codex-build": {
+      "kind": "port-feature",
+      "why": "One skills tree serves Codex too: Claude names resolve through codex-tools.md, and agents/openai.yaml keeps every skill user-only there.",
+      "files": [
+        "skills/mode/references/codex-tools.md",
+        "skills/mode/SKILL.md",
+        "skills/mode/worker.md",
+        "skills/*/agents/openai.yaml"
+      ]
+    },
+    "language-skills": {
+      "kind": "port-feature",
+      "why": "Adds Python and Kotlin rules beside the TypeScript ones.",
+      "files": [
+        "skills/python-best-practices/SKILL.md",
+        "skills/kotlin-best-practices/SKILL.md"
+      ]
+    },
+    "removed": {
+      "kind": "removed",
+      "why": "Cursor-only or heavy tooling left out: TLA+/Lean verification, Grok bot UI, video catch-up, the benny automation, Bun scripts, and the autopilot and worktree-cleanup playbooks.",
+      "files": [
+        "skills/mode/playbooks/autopilot-stack.md"
+      ],
+      "upstream": [
+        "skills/statechart/",
+        "skills/create-formal-verification-skill/",
+        "skills/maintain-formal-verification-skill/",
+        "skills/make-bot-ui/",
+        "skills/ketchup-video/",
+        "skills/poteto-mode/playbooks/autopilot-full.md",
+        "skills/poteto-mode/playbooks/autopilot-stack.md",
+        "skills/poteto-mode/playbooks/worktree-cleanup.md",
+        "skills/poteto-mode/scripts/",
+        "automations/",
+        "docs/",
+        "harness/",
+        "assets/"
+      ]
+    }
+  }
+}
